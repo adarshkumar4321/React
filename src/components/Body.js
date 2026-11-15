@@ -4,6 +4,7 @@ import restList from "../utils/mockData";
 import Shimmer from "./Shimmer";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import useOnlineStaus from "../utils/useOnlineStatus";
 
 
 const Body = () =>{
@@ -28,6 +29,10 @@ const Body = () =>{
     
   };
     
+  const onlinestatus = useOnlineStaus();
+
+  if (onlinestatus === false)
+    return <h1>The page is Offline, check your connection</h1>
    
   return resList.length===0 ? <Shimmer/> : (
     <div className="Body">
