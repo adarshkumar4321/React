@@ -4,6 +4,7 @@ import restList from "../utils/mockData";
 import Shimmer from "./Shimmer";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import Button from '@mui/material/Button';
 import useOnlineStaus from "../utils/useOnlineStatus";
 
 
@@ -38,10 +39,12 @@ const Body = () =>{
     <div className="Body">
 
     {/* <div className="search">search</div> */}
-    <div className="filter">
+    <div className="filter flex items-center">
         <div className="search">
-            <input className="search-box" type="text" value={searchText} onChange={(e) => {setsearchText(e.target.value); }  } />
-            <button className="search-btn" onClick={() => {
+            <input className="search-box border border-solid m-5" type="text" value={searchText} onChange={(e) => {setsearchText(e.target.value); }  } />
+        </div>
+        <div>
+            <Button className="search-btn" onClick={() => {
               searchFilterList = resList.filter((res) => {
                 return res.info.name
                 .toLowerCase().includes(searchText.toLowerCase());
@@ -51,18 +54,21 @@ const Body = () =>{
               console.log(searchFilterList)
             }
             }>
-              search</button>
-
+              search</Button>
         </div>
 
-        <button className="filter-btn" 
-       onClick={ () => {
-         filterList = resList.filter( 
-          (res) => res.info.avgRating >= 4.0
-        ); 
-        setfilterList(filterList)
-        } } 
-        > Top Rated </button>
+        <div>
+            <Button className="filter-btn m-5" 
+              onClick={ () => {
+              filterList = resList.filter( 
+                (res) => res.info.avgRating >= 4.0
+              ); 
+              setfilterList(filterList)
+              } } 
+             > Top Rated
+            </Button>
+        </div>
+
     </div>
     
     <div className="restro-cont">

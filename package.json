@@ -22,9 +22,17 @@
     "parcel": "^2.16.4"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.5.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "react-router-dom": "^6.30.4"
+    "react-router-dom": "^7.18.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "@parcel/resolver-default": {
+    "packageExports": true
   },
   "browserslist": [
     "last 4 versions"
