@@ -3,6 +3,7 @@ import { useState } from "react";
 import {Link} from "react-router-dom";
 import useOnlineStaus from "../utils/useOnlineStatus";
 import Button from '@mui/material/Button';
+import UserContext from "../utils/UserContext";
 
 const Header = () => 
 {
@@ -20,7 +21,7 @@ const Header = () =>
                     <li><Link to = "/Grocerry" >Grocerry</Link></li>
                     <li>  <Link to = "/"> Home </Link>  </li>
                     <li> <Link to= "/About"> About us </Link> </li>
-                    <li>Contact Us</li>
+                    <li><Link to="/Contact">Contact Us</Link></li>
                     <li>Cart</li>
                     <Button variant="outlined" className="border w-20 h-15 " onClick={() => {btnName === "Login" ? 
                         setbtnName("Logout") :setbtnName("Login");

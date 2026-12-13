@@ -2,10 +2,12 @@
 import RestoCard  from "./RestoCard";
 import restList from "../utils/mockData";
 import Shimmer from "./Shimmer";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import Button from '@mui/material/Button';
 import useOnlineStaus from "../utils/useOnlineStatus";
+import { withPromotedLabel } from "./RestoCard";
+import UserContext from "../utils/UserContext";
 
 
 const Body = () =>{
@@ -13,6 +15,8 @@ const Body = () =>{
   let [resList, setfilterList] = useState([]);
   let [searchFilterList, setsearchfilterList] = useState([]);
   let [searchText, setsearchText] = useState("");
+
+  const RestuarntcardPromoted = withPromotedLabel(RestoCard)
 
   useEffect( () =>{
     fetchData();
@@ -31,6 +35,7 @@ const Body = () =>{
   };
     
   const onlinestatus = useOnlineStaus();
+  const { loggedInUser, setUserName } = useContext(UserContext);
 
   if (onlinestatus === false)
     return <h1>The page is Offline, check your connection</h1>
@@ -68,13 +73,22 @@ const Body = () =>{
              > Top Rated
             </Button>
         </div>
+        <div className="search m-4 p-4 flex items-center">
+          <label className="p-2">UserName : </label>
+          <input
+            className="border border-black p-0.5"
+            value={loggedInUser}
+            onChange={(e) => setUserName(e.target.value)}
+          />
+        </div>
 
     </div>
     
     <div className="restro-cont">
       {searchFilterList.map( (restaurants) => 
       <Link  key= {restaurants.info.id}  to={"/restuarnt/" + restaurants.info.id}>
-        <RestoCard  restData={restaurants} /> </Link>)}
+       {restaurants.info.isOpen ? <RestuarntcardPromoted restData={restaurants} /> : <RestoCard  restData={restaurants} />  }  
+      </Link>)}
     </div>
 
     </div>

@@ -36,5 +36,11 @@
   },
   "browserslist": [
     "last 4 versions"
-  ]
+  ],
+  "allowScripts": {
+    "@parcel/watcher@2.5.6": true,
+    "@swc/core@1.15.30": true,
+    "lmdb@2.8.5": true,
+    "msgpackr-extract@3.0.3": true
+  }
 }
